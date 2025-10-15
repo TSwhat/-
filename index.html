@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ชำระเงินโฆษณา | DDDD</title>
+  <meta name="description" content="หน้าชำระเงินโฆษณา โทนสีแดง รองรับทั้งมือถือและเดสก์ท็อป" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💳</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <div class="brand">
+        <div class="brand-badge">DDD</div>
+        <h1>ชำระเงินโฆษณา</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="container grid" id="app">
+    <!-- ซ้าย: ฟอร์ม -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">รายละเอียดคำสั่งซื้อ</h2>
+      </div>
+      <div class="card-body">
+        <div class="row cols-2">
+          <div class="field">
+            <label>แพ็กเกจโฆษณา</label>
+            <div class="plans" role="radiogroup" aria-label="แพ็กเกจโฆษณา">
+              <label class="plan"><span><input type="radio" name="plan" value="BASIC" data-price="1500" checked> Basic 7 วัน</span><span class="price" data-price-label>B 1,500</span></label>
+              <label class="plan"><span><input type="radio" name="plan" value="BOOST" data-price="3900"> Boost 21 วัน</span><span class="price" data-price-label>B 3,900</span></label>
+              <label class="plan"><span><input type="radio" name="plan" value="MAX" data-price="7900"> Max 45 วัน</span><span class="price" data-price-label>B 7,900</span></label>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <h3 class="section-title">ข้อมูลผู้ออกใบกำกับ/ใบเสร็จ</h3>
+        <div class="row cols-2">
+          <div class="field">
+            <label>ประเภทใบเสร็จ</label>
+            <select id="invoiceType" class="input">
+              <option value="PERSONAL">บุคคลธรรมดา</option>
+              <option value="COMPANY">นิติบุคคล</option>
+            </select>
+          </div>
+          <div class="field" id="taxIdField" style="display:none">
+            <label>เลขประจำตัวผู้เสียภาษี / VAT</label>
+            <input class="input" id="taxId" placeholder="เช่น 0105555xxxxx" />
+          </div>
+        </div>
+
+        <div class="row cols-2">
+          <div class="field">
+            <label>ชื่อ-นามสกุล / ชื่อบริษัท</label>
+            <input class="input" id="fullName" placeholder="กรอกชื่อสำหรับออกใบเสร็จ" />
+          </div>
+          <div class="field">
+            <label>อีเมลสำหรับรับใบเสร็จ</label>
+            <input class="input" id="email" type="email" placeholder="you@example.com" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>ที่อยู่สำหรับออกใบเสร็จ</label>
+            <textarea class="input" id="address" rows="3" placeholder="บ้านเลขที่ ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์"></textarea>
+          </div>
+        </div>
+
+        <hr>
+
+        <h3 class="section-title">วิธีการชำระเงิน</h3>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="transfer">โอนผ่านธนาคาร</button>
+          <button class="tab" data-tab="qr">QR พร้อมเพย์</button>
+        </div>
+
+        <div class="pay-panel" id="panel-transfer">
+          <div class="bank-box">
+            <div class="bank-info">
+              <div>
+                <div class="bank-title">บัญชีรับโอน</div>
+                <div>ธนาคารกุหลาบไทย (KRB) | บัญชีออมทรัพย์</div>
+                <div>ชื่อบัญชี: บริษัท แอดเพย์ จำกัด</div>
+                <div>เลขที่: 123-4-56789-0</div>
+              </div>
+              <button class="btn btn-ghost" id="copyAcc">คัดลอกเลขบัญชี</button>
+            </div>
+          </div>
+
+          <div class="row cols-2" style="margin-top:12px">
+            <div class="field">
+              <label>เวลาโอน</label>
+              <input class="input" id="transferTime" type="datetime-local" />
+            </div>
+            <div class="field">
+              <label>อัปโหลดสลิป (ไม่บังคับ)</label>
+              <input class="input" id="slip" type="file" accept="image/*,.pdf" />
+            </div>
+          </div>
+        </div>
+
+        <div class="pay-panel" id="panel-qr" style="display:none">
+          <div class="qr-box">
+            <div class="qr" aria-label="QR พร้อมเพย์">QR</div>
+            <div>
+              <div class="qr-title">สแกนจ่ายผ่านพร้อมเพย์</div>
+              <div class="help">QR นี้เป็นตัวอย่าง คุณสามารถแทนที่ด้วยรูป QR ที่สร้างจากระบบของคุณ</div>
+              <button class="btn btn-ghost" id="downloadQr">ดาวน์โหลด QR</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="agree-box">
+          <input id="agree" type="checkbox" />
+          <label for="agree">ฉันยอมรับ <a href="#">ข้อตกลงการให้บริการ</a> และ <a href="#">นโยบายความเป็นส่วนตัว</a></label>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="payBtn" disabled>ชำระเงินตอนนี้</button>
+          <button class="btn btn-ghost" id="saveDraft">บันทึกร่าง</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card summary">
+      <div class="card-header">
+        <h2 class="card-title">สรุปคำสั่งซื้อ</h2>
+      </div>
+      <div class="card-body">
+        <div class="summary-row"><span>แพ็กเกจ</span><strong id="sumPlan">Basic 7 วัน</strong></div>
+        <div class="summary-row"><span>ราคา</span><span id="sumPrice">B 1,500.00</span></div>
+        <div class="summary-row" id="sumDiscountRow" style="display:none"><span>ส่วนลด</span><span id="sumDiscount">-B 0.00</span></div>
+        <div class="summary-row"><span>VAT 7%</span><span id="sumVat">B 105.00</span></div>
+        <div class="summary-row total"><span>รวมทั้งสิ้น</span><span id="sumTotal">B 1,605.00</span></div>
+        <div class="help">จะมีการออกใบเสร็จอิเล็กทรอนิกส์ให้ทางอีเมล</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    © <span id="year"></span> DDDD Co., Ltd. สงวนลิขสิทธิ์ · <a href="#">ศูนย์ช่วยเหลือ</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
